@@ -3,6 +3,9 @@ package com.jaf.recipebook;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -17,6 +20,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.animation.Animation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
@@ -25,6 +29,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
 import com.jaf.recipebook.db.FullRecipeTuple;
@@ -104,7 +109,11 @@ public class AddEditRecipeActivity extends AppCompatActivity {
             queryForData();
         } else {
             setContentView(R.layout.activity_add_edit_recipe);
-            Objects.requireNonNull(this.getSupportActionBar()).setTitle(R.string.add_new_recipe);
+
+            MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_aer);
+            mt.setTitle(R.string.add_new_recipe);
+            setSupportActionBar(mt);
+
             addEditSetup();
         }
     }
@@ -151,6 +160,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         setupChipRecycler();
         setupTagTextWatcher();
         setupCategoryAutoComplete();
+        setupWindowInsetsListener();
     }
 
     /**
@@ -206,6 +216,17 @@ public class AddEditRecipeActivity extends AppCompatActivity {
                         .toggleSoftInput(InputMethodManager.SHOW_IMPLICIT, 0);
             }
            return false;
+        });
+    }
+
+    private void setupWindowInsetsListener(){
+        ViewCompat.setOnApplyWindowInsetsListener(scrollView, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.bottomMargin = insets.bottom;
+            v.setLayoutParams(mlp);
+            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
+            return WindowInsetsCompat.CONSUMED;
         });
     }
 

@@ -8,18 +8,35 @@
     android:scrollbars="vertical"
     tools:context=".AddEditRecipeActivity">
 
-    <ScrollView
-        android:id="@+id/add_edit_scroll_view"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar_aer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar_aer"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:id="@+id/add_edit_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appbar_aer">
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/add_edit_root_constraint"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" >
+            android:layout_height="wrap_content">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/textInput_RecipeTitle"
@@ -39,7 +56,7 @@
                     android:hint="@string/recipe_title_hint"
                     android:inputType="text|textCapSentences"
                     android:maxLines="1"
-                    tools:text="My Title"/>
+                    tools:text="My Title" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -58,9 +75,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/recipe_add_tags_hint"
-                    android:maxLines="1"
                     android:imeOptions="actionDone"
-                    android:inputType="text|textCapSentences|textCapWords" />
+                    android:inputType="text|textCapSentences|textCapWords"
+                    android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -170,13 +187,13 @@
                 app:layout_constraintTop_toBottomOf="@+id/textInput_RecipeSourceUrl">
 
                 <AutoCompleteTextView
-                    style="@style/Widget.MaterialComponents.AutoCompleteTextView.FilledBox"
-                    android:hint="@string/recipe_category_hint"
                     android:id="@+id/textInput_RecipeCategoryInput"
+                    style="@style/Widget.MaterialComponents.AutoCompleteTextView.FilledBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:maxLines="1"
-                    android:inputType="text|textAutoCorrect|textCapSentences|textCapWords"/>
+                    android:hint="@string/recipe_category_hint"
+                    android:inputType="text|textAutoCorrect|textCapSentences|textCapWords"
+                    android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
 
