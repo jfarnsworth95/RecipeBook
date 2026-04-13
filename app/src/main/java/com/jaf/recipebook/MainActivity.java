@@ -1,12 +1,18 @@
 package com.jaf.recipebook;
 
+import static com.jaf.recipebook.helpers.GeneralHelper.edgeToEdgeCompatFix;
+
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -35,6 +41,7 @@ import android.widget.TableLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textview.MaterialTextView;
@@ -127,6 +134,9 @@ public class MainActivity extends AppCompatActivity {
 
         SplashScreen.installSplashScreen(this);
         setContentView(R.layout.activity_start);
+        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.main_toolbar);
+        setSupportActionBar(mt);
+//        edgeToEdgeCompatFix(findViewById(R.id.main));
         setupComponentHandlers();
         setClassVars();
         setupListeners();

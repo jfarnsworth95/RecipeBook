@@ -1,5 +1,7 @@
 package com.jaf.recipebook;
 
+import static com.jaf.recipebook.helpers.GeneralHelper.edgeToEdgeCompatFix;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -107,6 +109,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
             Objects.requireNonNull(this.getSupportActionBar()).setTitle(R.string.add_new_recipe);
             addEditSetup();
         }
+        edgeToEdgeCompatFix(findViewById(R.id.add_edit_main));
     }
 
     @Override
@@ -328,6 +331,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
     private void renderRecipe(){
         setContentView(R.layout.activity_add_edit_recipe);
         Objects.requireNonNull(this.getSupportActionBar()).setTitle(rm.getName());
+        edgeToEdgeCompatFix(findViewById(R.id.add_edit_main));
 
         addEditSetup();
 
@@ -519,6 +523,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_is_loading);
+        edgeToEdgeCompatFix(findViewById(R.id.add_edit_main));
     }
 
     @Subscribe
@@ -535,6 +540,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, getString(R.string.recipe_save_failed), Toast.LENGTH_LONG).show();
             setContentView(R.layout.activity_add_edit_recipe);
+            edgeToEdgeCompatFix(findViewById(R.id.add_edit_main));
         }
     }
 

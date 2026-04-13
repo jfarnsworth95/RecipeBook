@@ -20,8 +20,10 @@ import android.view.animation.Animation;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -129,6 +131,23 @@ public class GeneralHelper {
         viewToAnim.setBackground(td);
         td.startTransition(2000);
         handler.postDelayed(() -> td.reverseTransition(2000), 2000);
+    }
+
+    public static void edgeToEdgeCompatFix(View mainView){
+        ViewCompat.setOnApplyWindowInsetsListener(mainView, new OnApplyWindowInsetsListener() {
+            @NonNull
+            @Override
+            public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(
+                        systemBars.left,
+                        systemBars.top,
+                        systemBars.right,
+                        systemBars.bottom
+                );
+                return insets;
+            }
+        });
     }
 
 }
