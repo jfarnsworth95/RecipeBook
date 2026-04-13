@@ -22,15 +22,15 @@
         <item name="android:actionButtonStyle">@style/ActionButton</item>
     </style>
 
-    <style name="Theme.RecipeBook.NoActionBar">
+    <style name="Theme.RecipeBook.NoActionBar" parent="Theme.RecipeBook">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.App.SplashScreen" parent="Theme.SplashScreen">
+    <style name="Theme.App.SplashScreen" parent="Theme.RecipeBook">
         <item name="windowSplashScreenBackground">@color/primary</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_recipebook_splash_logo_small</item>
-        <item name="postSplashScreenTheme">@style/Theme.RecipeBook</item>
+        <item name="postSplashScreenTheme">@style/Theme.RecipeBook.NoActionBar</item>
         <item name="android:windowSplashScreenIconBackgroundColor">@color/secondary</item>
     </style>
 

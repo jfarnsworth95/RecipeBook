@@ -10,7 +10,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_recipebook_splash_logo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.RecipeBook">
+        android:theme="@style/Theme.RecipeBook.NoActionBar">
         <activity
             android:name=".ReorderCategoryActivity"
             android:exported="false"

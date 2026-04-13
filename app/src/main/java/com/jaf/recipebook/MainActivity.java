@@ -35,6 +35,7 @@ import android.widget.TableLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textview.MaterialTextView;
@@ -127,6 +128,10 @@ public class MainActivity extends AppCompatActivity {
 
         SplashScreen.installSplashScreen(this);
         setContentView(R.layout.activity_start);
+
+        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_main);
+        setSupportActionBar(mt);
+
         setupComponentHandlers();
         setClassVars();
         setupListeners();
