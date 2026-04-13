@@ -6,7 +6,10 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -26,6 +29,7 @@ import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -120,7 +124,9 @@ public class MainActivity extends AppCompatActivity {
     MaterialTextView searchingForReminderTv;
     RecyclerView mainRecyclerView;
     TabLayout categoryTabLayout;
+    TableLayout reminderFooterLayout;
     TableLayout searchBarOptionsContainer;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -344,6 +350,7 @@ public class MainActivity extends AppCompatActivity {
         expandSearchOptionsBtn = findViewById(R.id.toggle_search_options_btn);
         categoryTabContainer = findViewById(R.id.category_tab_container);
         categoryTabLayout = findViewById(R.id.category_tab_layout);
+        reminderFooterLayout = findViewById(R.id.reminder_footer);
 
         titleCB = findViewById(R.id.search_title_checkbox);
         tagsCB = findViewById(R.id.search_tags_checkbox);
@@ -436,6 +443,15 @@ public class MainActivity extends AppCompatActivity {
                 }
                 return false;
             }
+        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(reminderFooterLayout, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.bottomMargin = insets.bottom;
+            v.setLayoutParams(mlp);
+            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
+            return WindowInsetsCompat.CONSUMED;
         });
     }
 
@@ -590,6 +606,15 @@ public class MainActivity extends AppCompatActivity {
         addRecipeFab.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AddEditRecipeActivity.class);
             addEditActivityResultLauncher.launch(intent);
+        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(addRecipeFab, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.bottomMargin = insets.bottom;
+            v.setLayoutParams(mlp);
+            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
+            return WindowInsetsCompat.CONSUMED;
         });
 
         mainRecyclerView = listRecipesFragView.findViewById(R.id.main_recipes_recycler);
