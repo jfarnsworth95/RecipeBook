@@ -13,6 +13,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
@@ -21,9 +22,14 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textview.MaterialTextView;
 import com.jaf.recipebook.db.FullRecipeTuple;
@@ -48,7 +54,6 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class ViewRecipeActivity extends AppCompatActivity {
     final String TAG = "JAF-ViewRecipe";
@@ -73,6 +78,7 @@ public class ViewRecipeActivity extends AppCompatActivity {
     MaterialTextView sourceTv;
     MaterialTextView categoryTv;
     RecyclerView tagRecyclerView;
+    NestedScrollView recipeScrollView;
 
     LinearLayout ingredientsLl;
     LinearLayout directionsLl;
@@ -97,7 +103,6 @@ public class ViewRecipeActivity extends AppCompatActivity {
 
         fh = new FileHelper(this);
         dsh = GoogleSignInHelper.getDriveServiceHelper(this, false);
-        Objects.requireNonNull(this.getSupportActionBar()).setTitle(recipeName);
 
         deleteConfirmationDialog = setupDeleteRecipeConfirmationDialog();
 
@@ -164,6 +169,12 @@ public class ViewRecipeActivity extends AppCompatActivity {
         }
     }
 
+    private void setupToolbar(){
+        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_vr);
+        mt.setTitle(recipeName);
+        setSupportActionBar(mt);
+    }
+
     private void prepareRegisterForEditActivity(){
         addEditActivityResultLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(), o -> {
@@ -184,6 +195,7 @@ public class ViewRecipeActivity extends AppCompatActivity {
         sourceTv = findViewById(R.id.view_source_url_body);
         categoryTv = findViewById(R.id.view_category_body);
         tagRecyclerView = findViewById(R.id.view_chipLayout_RecipeTags);
+        recipeScrollView = findViewById(R.id.view_recipe_scroll_view);
 
         ingredientsLl = findViewById(R.id.view_ingredients_container);
         directionsLl = findViewById(R.id.view_directions_container);
@@ -248,9 +260,8 @@ public class ViewRecipeActivity extends AppCompatActivity {
     private void renderRecipe(){
         setContentView(R.layout.activity_view_recipe);
         fetchViewHandles();
+        setupToolbar();
         setupChipRecycler();
-
-        Objects.requireNonNull(this.getSupportActionBar()).setTitle(rm.getName());
 
         // Set Title
         SpannableString spanString = new SpannableString(rm.getName());
