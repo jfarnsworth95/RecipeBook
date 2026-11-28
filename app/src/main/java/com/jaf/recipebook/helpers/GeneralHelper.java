@@ -24,6 +24,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 
 import com.jaf.recipebook.R;
 import com.jaf.recipebook.db.RecipeBookDatabase;
@@ -129,6 +130,17 @@ public class GeneralHelper {
         viewToAnim.setBackground(td);
         td.startTransition(2000);
         handler.postDelayed(() -> td.reverseTransition(2000), 2000);
+    }
+
+    public static void blockOutSpaceForNavBar(View scrollView){
+        ViewCompat.setOnApplyWindowInsetsListener(scrollView, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.bottomMargin = insets.bottom;
+            v.setLayoutParams(mlp);
+            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
+            return WindowInsetsCompat.CONSUMED;
+        });
     }
 
 }

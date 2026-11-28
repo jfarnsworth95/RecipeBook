@@ -173,7 +173,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         setupChipRecycler();
         setupTagTextWatcher();
         setupCategoryAutoComplete();
-        setupWindowInsetsListener();
+        GeneralHelper.blockOutSpaceForNavBar(scrollView);
         setupToolbar();
     }
 
@@ -230,17 +230,6 @@ public class AddEditRecipeActivity extends AppCompatActivity {
                         .toggleSoftInput(InputMethodManager.SHOW_IMPLICIT, 0);
             }
            return false;
-        });
-    }
-
-    private void setupWindowInsetsListener(){
-        ViewCompat.setOnApplyWindowInsetsListener(scrollView, (v, windowInsets) -> {
-            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.bottomMargin = insets.bottom;
-            v.setLayoutParams(mlp);
-            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
-            return WindowInsetsCompat.CONSUMED;
         });
     }
 

@@ -445,14 +445,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        ViewCompat.setOnApplyWindowInsetsListener(reminderFooterLayout, (v, windowInsets) -> {
-            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.bottomMargin = insets.bottom;
-            v.setLayoutParams(mlp);
-            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
-            return WindowInsetsCompat.CONSUMED;
-        });
+        GeneralHelper.blockOutSpaceForNavBar(reminderFooterLayout);
     }
 
     private void promptGoogleDriveLogin(){

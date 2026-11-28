@@ -269,6 +269,7 @@ public class ViewRecipeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_view_recipe);
         fetchViewHandles();
         setupToolbar();
+        GeneralHelper.blockOutSpaceForNavBar(recipeScrollView);
         setupChipRecycler();
 
         // Set Title
