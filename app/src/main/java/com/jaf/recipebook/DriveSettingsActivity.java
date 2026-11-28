@@ -21,6 +21,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.jaf.recipebook.db.RecipeBookDatabase;
 import com.jaf.recipebook.db.RecipeBookRepo;
@@ -79,6 +80,8 @@ public class DriveSettingsActivity extends AppCompatActivity {
         deleteBtn.setOnClickListener(onDeleteClicked());
 
         mDriveServiceHelper = GoogleSignInHelper.getDriveServiceHelper(this, true);
+
+        setupToolbar();
     }
 
     @Override
@@ -104,6 +107,12 @@ public class DriveSettingsActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         EventBus.getDefault().unregister(this);
+    }
+
+    private void setupToolbar(){
+        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_drive_settings);
+        mt.setTitle(R.string.drive_settings_title);
+        setSupportActionBar(mt);
     }
 
     private void refreshLastUpdate() {

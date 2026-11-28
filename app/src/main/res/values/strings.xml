@@ -96,6 +96,7 @@
     <string name="cancel_reorder">Cancel</string>
 
     <!-- Drive Settings Page Strings -->
+    <string name="drive_settings_title">Drive Settings</string>
     <string name="last_synced_text">Checking the last time you saved to your Drive…</string>
     <string name="upload_local_to_drive">Upload Local to Google Drive</string>
     <string name="download_drive_to_local">Download Drive data to Local</string>
