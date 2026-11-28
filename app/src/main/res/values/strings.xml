@@ -91,6 +91,7 @@
     <string name="unexpected_error_importing">Unexpected error when selecting files</string>
 
     <!-- Reorder Categories Page Strings -->
+    <string name="reorder">Reorder Categories</string>
     <string name="confirm_new_order">Confirm Reordering</string>
     <string name="cancel_reorder">Cancel</string>
 
