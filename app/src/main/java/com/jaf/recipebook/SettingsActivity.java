@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -31,6 +32,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.jaf.recipebook.db.RecipeBookDatabase;
 import com.jaf.recipebook.db.RecipeBookRepo;
 import com.jaf.recipebook.db.directions.DirectionsModel;
@@ -103,6 +105,7 @@ public class SettingsActivity extends AppCompatActivity {
         dsh = GoogleSignInHelper.getDriveServiceHelper(this, false);
         flashSignIn = getIntent().getBooleanExtra("flashSignIn", false);
         setContentView(R.layout.activity_settings);
+        setupToolbar();
         mainHandler = new Handler(getMainLooper());
 
         getClassVars();
@@ -293,6 +296,21 @@ public class SettingsActivity extends AppCompatActivity {
                 Log.i(TAG, "updateUi: No user profile photo found.");
             }
         }
+    }
+
+    private void setupToolbar(){
+        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_settings);
+        mt.setTitle(R.string.action_settings);
+        setSupportActionBar(mt);
+
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+        mt.setNavigationIcon(tv.resourceId);
+
+        mt.setNavigationOnClickListener(v -> {
+            finish();
+        });
     }
 
     /**

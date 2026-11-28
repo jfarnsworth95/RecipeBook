@@ -2,10 +2,7 @@ package com.jaf.recipebook.helpers;
 
 import static android.content.Context.LAYOUT_INFLATER_SERVICE;
 
-import android.animation.ArgbEvaluator;
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.TransitionDrawable;
@@ -26,7 +23,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.jaf.recipebook.R;
-import com.jaf.recipebook.db.RecipeBookDatabase;
 import com.jaf.recipebook.db.ingredients.IngredientsModel;
 
 import java.util.ArrayList;
@@ -129,6 +125,17 @@ public class GeneralHelper {
         viewToAnim.setBackground(td);
         td.startTransition(2000);
         handler.postDelayed(() -> td.reverseTransition(2000), 2000);
+    }
+
+    public static void blockOutSpaceForNavBar(View someView){
+        ViewCompat.setOnApplyWindowInsetsListener(someView, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            mlp.bottomMargin = insets.bottom;
+            v.setLayoutParams(mlp);
+            // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
+            return WindowInsetsCompat.CONSUMED;
+        });
     }
 
 }

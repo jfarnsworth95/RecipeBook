@@ -2,6 +2,7 @@ package com.jaf.recipebook;
 
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.TypedValue;
 import android.widget.Button;
 
 import androidx.annotation.NonNull;
@@ -10,6 +11,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.jaf.recipebook.adapters.CategoryViewAdapter;
 import com.jaf.recipebook.db.RecipeBookDatabase;
 import com.jaf.recipebook.helpers.FileHelper;
@@ -55,6 +57,21 @@ public class ReorderCategoryActivity extends AppCompatActivity {
         rv = findViewById(R.id.category_reorder_rv);
         confirmBtn = findViewById(R.id.confirm_reorder_btn);
         cancelBtn = findViewById(R.id.cancel_reorder_btn);
+    }
+
+    private void setupToolbar(){
+        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_reorder);
+        mt.setTitle(R.string.reorder);
+        setSupportActionBar(mt);
+
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+        mt.setNavigationIcon(tv.resourceId);
+
+        mt.setNavigationOnClickListener(v -> {
+            finish();
+        });
     }
 
     private void setViewAdapter() {
@@ -121,6 +138,7 @@ public class ReorderCategoryActivity extends AppCompatActivity {
         setClassVars();
         setListeners();
         setViewAdapter();
+        setupToolbar();
         categoriesOrdered.postValue(
                 new ArrayList<>(Arrays.asList(
                         fh.getPreference(fh.CATEGORY_ORDER_PREFERENCE, "")
