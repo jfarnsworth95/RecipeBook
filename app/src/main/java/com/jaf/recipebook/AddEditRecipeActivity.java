@@ -6,6 +6,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,7 +26,6 @@ import android.view.animation.Animation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -76,6 +76,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
 
     private MutableLiveData<List<TagsModel>> mutable_tms = new MutableLiveData<>(new ArrayList<>());
 
+    private MaterialToolbar mt;
     private AutoCompleteTextView categoryInput;
     private ConstraintLayout rootConstraint;
     private TextInputEditText titleInput;
@@ -85,7 +86,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
     private TextInputEditText sourceUrlInput;
     private TextInputEditText tagsInput;
     private RecyclerView chipGroup;
-    private ScrollView scrollView;
+    private NestedScrollView scrollView;
 
     private Animation flashField;
 
@@ -104,16 +105,12 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         mainHandler = new Handler(getMainLooper());
         flashField = GeneralHelper.createFlashAnimation(1);
 
+
         if (recipeId >= 0){
             setContentView(R.layout.activity_is_loading);
             queryForData();
         } else {
             setContentView(R.layout.activity_add_edit_recipe);
-
-            MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_aer);
-            mt.setTitle(R.string.add_new_recipe);
-            setSupportActionBar(mt);
-
             addEditSetup();
         }
     }
@@ -149,6 +146,12 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         return super.dispatchTouchEvent( event );
     }
 
+    private void setupToolbar(){
+        mt = (MaterialToolbar) findViewById(R.id.toolbar_aer);
+        mt.setTitle(rm == null ? getString(R.string.add_new_recipe) : rm.getName());
+        setSupportActionBar(mt);
+    }
+
     /**
      * Some setup can only be done once we're using the Add/Edit layout
      */
@@ -161,6 +164,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         setupTagTextWatcher();
         setupCategoryAutoComplete();
         setupWindowInsetsListener();
+        setupToolbar();
     }
 
     /**
@@ -348,7 +352,6 @@ public class AddEditRecipeActivity extends AppCompatActivity {
      */
     private void renderRecipe(){
         setContentView(R.layout.activity_add_edit_recipe);
-        Objects.requireNonNull(this.getSupportActionBar()).setTitle(rm.getName());
 
         addEditSetup();
 
