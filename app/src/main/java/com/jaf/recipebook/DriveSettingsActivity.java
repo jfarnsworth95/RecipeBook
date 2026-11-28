@@ -9,6 +9,7 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
@@ -113,6 +114,15 @@ public class DriveSettingsActivity extends AppCompatActivity {
         MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_drive_settings);
         mt.setTitle(R.string.drive_settings_title);
         setSupportActionBar(mt);
+
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+        mt.setNavigationIcon(tv.resourceId);
+
+        mt.setNavigationOnClickListener(v -> {
+            finish();
+        });
     }
 
     private void refreshLastUpdate() {

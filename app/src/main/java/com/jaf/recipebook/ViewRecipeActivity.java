@@ -10,12 +10,15 @@ import android.os.Handler;
 import android.text.SpannableString;
 import android.text.style.StyleSpan;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.OnBackPressedDispatcher;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -169,6 +172,15 @@ public class ViewRecipeActivity extends AppCompatActivity {
         MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_vr);
         mt.setTitle(recipeName);
         setSupportActionBar(mt);
+
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+        mt.setNavigationIcon(tv.resourceId);
+
+        mt.setNavigationOnClickListener(v -> {
+            finish();
+        });
     }
 
     private void prepareRegisterForEditActivity(){

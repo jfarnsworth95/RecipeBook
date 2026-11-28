@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -301,6 +302,15 @@ public class SettingsActivity extends AppCompatActivity {
         MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_settings);
         mt.setTitle(R.string.action_settings);
         setSupportActionBar(mt);
+
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+        mt.setNavigationIcon(tv.resourceId);
+
+        mt.setNavigationOnClickListener(v -> {
+            finish();
+        });
     }
 
     /**

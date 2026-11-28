@@ -2,6 +2,7 @@ package com.jaf.recipebook;
 
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.TypedValue;
 import android.widget.Button;
 
 import androidx.annotation.NonNull;
@@ -62,6 +63,15 @@ public class ReorderCategoryActivity extends AppCompatActivity {
         MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_reorder);
         mt.setTitle(R.string.reorder);
         setSupportActionBar(mt);
+
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+        mt.setNavigationIcon(tv.resourceId);
+
+        mt.setNavigationOnClickListener(v -> {
+            finish();
+        });
     }
 
     private void setViewAdapter() {
