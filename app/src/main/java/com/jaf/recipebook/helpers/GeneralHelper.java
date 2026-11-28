@@ -127,8 +127,8 @@ public class GeneralHelper {
         handler.postDelayed(() -> td.reverseTransition(2000), 2000);
     }
 
-    public static void blockOutSpaceForNavBar(View scrollView){
-        ViewCompat.setOnApplyWindowInsetsListener(scrollView, (v, windowInsets) -> {
+    public static void blockOutSpaceForNavBar(View someView){
+        ViewCompat.setOnApplyWindowInsetsListener(someView, (v, windowInsets) -> {
             Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             mlp.bottomMargin = insets.bottom;
