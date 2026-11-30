@@ -20,11 +20,13 @@
         <item name="android:actionMenuTextColor">@color/white</item>
         <item name="checkboxStyle">@style/Widget.App.CheckBox</item>
         <item name="android:actionButtonStyle">@style/ActionButton</item>
+        <item name="toolbarStyle">@style/MyToolbar</item>
     </style>
 
     <style name="Theme.RecipeBook.NoActionBar" parent="Theme.RecipeBook">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="elevationOverlayEnabled">false</item>
     </style>
 
     <style name="Theme.App.SplashScreen" parent="Theme.SplashScreen">
@@ -65,6 +67,10 @@
 
     <style name="ActionButton" parent="@android:style/Widget.ActionButton">
         <item name="android:drawablePadding">4dp</item>
+    </style>
+
+    <style name="MyToolbar" parent="Widget.MaterialComponents.Toolbar.Primary">
+        <item name="titleTextColor">@color/white</item>
     </style>
 
 </resources>

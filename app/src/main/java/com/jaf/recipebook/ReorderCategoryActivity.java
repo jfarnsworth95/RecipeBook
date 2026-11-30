@@ -59,21 +59,6 @@ public class ReorderCategoryActivity extends AppCompatActivity {
         cancelBtn = findViewById(R.id.cancel_reorder_btn);
     }
 
-    private void setupToolbar(){
-        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_reorder);
-        mt.setTitle(R.string.reorder);
-        setSupportActionBar(mt);
-
-        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
-        TypedValue tv = new TypedValue();
-        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
-        mt.setNavigationIcon(tv.resourceId);
-
-        mt.setNavigationOnClickListener(v -> {
-            finish();
-        });
-    }
-
     private void setViewAdapter() {
         cva = new CategoryViewAdapter(new CategoryViewAdapter.CategoryDiff());
         rv.setAdapter(cva);
@@ -138,7 +123,7 @@ public class ReorderCategoryActivity extends AppCompatActivity {
         setClassVars();
         setListeners();
         setViewAdapter();
-        setupToolbar();
+        GeneralHelper.setupToolbar(this, findViewById(R.id.toolbar_reorder), getString(R.string.reorder));
         categoriesOrdered.postValue(
                 new ArrayList<>(Arrays.asList(
                         fh.getPreference(fh.CATEGORY_ORDER_PREFERENCE, "")
