@@ -7,6 +7,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.TransitionDrawable;
 import android.os.Handler;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,11 +18,15 @@ import android.view.animation.Animation;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.jaf.recipebook.R;
 import com.jaf.recipebook.db.ingredients.IngredientsModel;
 
@@ -29,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 
 public class GeneralHelper {
     public static final int ACTIVITY_RESULT_DB_ERROR = 10001;
@@ -140,6 +146,25 @@ public class GeneralHelper {
             v.setLayoutParams(mlp);
             // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
             return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    public static void setupToolbar(AppCompatActivity aca, MaterialToolbar mt, String title){
+        mt.setTitle(title);
+        aca.setSupportActionBar(mt);
+
+        // Create Arrow
+        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
+        TypedValue tv = new TypedValue();
+        aca.getTheme().resolveAttribute(homeAsUpAttr, tv, true);
+
+        // Ensure it's white since Light mode will make it black - no theme override :(
+        Drawable drawable = ContextCompat.getDrawable(aca, tv.resourceId);
+        DrawableCompat.setTint(Objects.requireNonNull(drawable), ContextCompat.getColor(aca, R.color.white));
+        mt.setNavigationIcon(drawable);
+
+        mt.setNavigationOnClickListener(v -> {
+            aca.finish();
         });
     }
 
