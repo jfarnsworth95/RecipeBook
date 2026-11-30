@@ -127,11 +127,16 @@ public class GeneralHelper {
         handler.postDelayed(() -> td.reverseTransition(2000), 2000);
     }
 
-    public static void blockOutSpaceForNavBar(View someView){
+    /**
+     * Adjusts bottom of view to accommodate for system navigation bar, or the popup keyboard
+     * @param someView the view to adjust
+     */
+    public static void applySystemInsets(View someView){
         ViewCompat.setOnApplyWindowInsetsListener(someView, (v, windowInsets) -> {
-            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets navInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets imeInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.bottomMargin = insets.bottom;
+            mlp.bottomMargin = Math.max(navInsets.bottom, imeInsets.bottom);
             v.setLayoutParams(mlp);
             // Return CONSUMED if you don't want the window insets to keep passing down to descendant views.
             return WindowInsetsCompat.CONSUMED;

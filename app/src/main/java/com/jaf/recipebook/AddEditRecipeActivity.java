@@ -3,9 +3,6 @@ package com.jaf.recipebook;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,7 +19,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.animation.Animation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
@@ -173,7 +169,7 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         setupChipRecycler();
         setupTagTextWatcher();
         setupCategoryAutoComplete();
-        GeneralHelper.blockOutSpaceForNavBar(scrollView);
+        GeneralHelper.applySystemInsets(scrollView);
         setupToolbar();
     }
 

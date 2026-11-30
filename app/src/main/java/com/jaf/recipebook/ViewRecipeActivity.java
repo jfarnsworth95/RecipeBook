@@ -17,8 +17,6 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.activity.OnBackPressedCallback;
-import androidx.activity.OnBackPressedDispatcher;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -269,7 +267,7 @@ public class ViewRecipeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_view_recipe);
         fetchViewHandles();
         setupToolbar();
-        GeneralHelper.blockOutSpaceForNavBar(recipeScrollView);
+        GeneralHelper.applySystemInsets(recipeScrollView);
         setupChipRecycler();
 
         // Set Title
