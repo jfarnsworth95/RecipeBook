@@ -445,7 +445,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        GeneralHelper.blockOutSpaceForNavBar(reminderFooterLayout);
+        GeneralHelper.applySystemInsets(reminderFooterLayout);
     }
 
     private void promptGoogleDriveLogin(){
