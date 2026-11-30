@@ -22,6 +22,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
@@ -166,21 +167,6 @@ public class ViewRecipeActivity extends AppCompatActivity {
         }
     }
 
-    private void setupToolbar(){
-        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_vr);
-        mt.setTitle(recipeName);
-        setSupportActionBar(mt);
-
-        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
-        TypedValue tv = new TypedValue();
-        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
-        mt.setNavigationIcon(tv.resourceId);
-
-        mt.setNavigationOnClickListener(v -> {
-            finish();
-        });
-    }
-
     private void prepareRegisterForEditActivity(){
         addEditActivityResultLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(), o -> {
@@ -266,7 +252,7 @@ public class ViewRecipeActivity extends AppCompatActivity {
     private void renderRecipe(){
         setContentView(R.layout.activity_view_recipe);
         fetchViewHandles();
-        setupToolbar();
+        GeneralHelper.setupToolbar(this, findViewById(R.id.toolbar_vr), recipeName);
         GeneralHelper.applySystemInsets(recipeScrollView);
         setupChipRecycler();
 

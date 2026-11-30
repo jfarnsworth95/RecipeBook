@@ -143,21 +143,6 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         return super.dispatchTouchEvent( event );
     }
 
-    private void setupToolbar(){
-        mt = (MaterialToolbar) findViewById(R.id.toolbar_aer);
-        mt.setTitle(rm == null ? getString(R.string.add_new_recipe) : rm.getName());
-        setSupportActionBar(mt);
-
-        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
-        TypedValue tv = new TypedValue();
-        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
-        mt.setNavigationIcon(tv.resourceId);
-
-        mt.setNavigationOnClickListener(v -> {
-            finish();
-        });
-    }
-
     /**
      * Some setup can only be done once we're using the Add/Edit layout
      */
@@ -170,7 +155,9 @@ public class AddEditRecipeActivity extends AppCompatActivity {
         setupTagTextWatcher();
         setupCategoryAutoComplete();
         GeneralHelper.applySystemInsets(scrollView);
-        setupToolbar();
+        GeneralHelper.setupToolbar(this,
+                findViewById(R.id.toolbar_aer),
+                rm == null ? getString(R.string.add_new_recipe) : rm.getName());
     }
 
     /**

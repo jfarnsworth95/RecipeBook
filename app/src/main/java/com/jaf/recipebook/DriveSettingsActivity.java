@@ -82,7 +82,7 @@ public class DriveSettingsActivity extends AppCompatActivity {
 
         mDriveServiceHelper = GoogleSignInHelper.getDriveServiceHelper(this, true);
 
-        setupToolbar();
+        GeneralHelper.setupToolbar(this, findViewById(R.id.toolbar_drive_settings), getString(R.string.drive_settings_title));
     }
 
     @Override
@@ -108,21 +108,6 @@ public class DriveSettingsActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         EventBus.getDefault().unregister(this);
-    }
-
-    private void setupToolbar(){
-        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_drive_settings);
-        mt.setTitle(R.string.drive_settings_title);
-        setSupportActionBar(mt);
-
-        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
-        TypedValue tv = new TypedValue();
-        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
-        mt.setNavigationIcon(tv.resourceId);
-
-        mt.setNavigationOnClickListener(v -> {
-            finish();
-        });
     }
 
     private void refreshLastUpdate() {

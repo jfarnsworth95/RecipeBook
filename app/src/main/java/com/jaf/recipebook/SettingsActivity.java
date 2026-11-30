@@ -105,7 +105,8 @@ public class SettingsActivity extends AppCompatActivity {
         dsh = GoogleSignInHelper.getDriveServiceHelper(this, false);
         flashSignIn = getIntent().getBooleanExtra("flashSignIn", false);
         setContentView(R.layout.activity_settings);
-        setupToolbar();
+
+        GeneralHelper.setupToolbar(this, findViewById(R.id.toolbar_settings), getString(R.string.action_settings));
         mainHandler = new Handler(getMainLooper());
 
         getClassVars();
@@ -296,21 +297,6 @@ public class SettingsActivity extends AppCompatActivity {
                 Log.i(TAG, "updateUi: No user profile photo found.");
             }
         }
-    }
-
-    private void setupToolbar(){
-        MaterialToolbar mt = (MaterialToolbar) findViewById(R.id.toolbar_settings);
-        mt.setTitle(R.string.action_settings);
-        setSupportActionBar(mt);
-
-        int homeAsUpAttr = android.R.attr.homeAsUpIndicator;
-        TypedValue tv = new TypedValue();
-        getTheme().resolveAttribute(homeAsUpAttr, tv, true);
-        mt.setNavigationIcon(tv.resourceId);
-
-        mt.setNavigationOnClickListener(v -> {
-            finish();
-        });
     }
 
     /**
