@@ -116,8 +116,12 @@ public class DriveServiceHelper {
                                     .execute();
                     } catch (UserRecoverableAuthIOException ex) {
                         context.startActivity(ex.getIntent());
+                        tcs.setException(ex);
+                        return;
                     } catch (IOException ex) {
                         ex.printStackTrace();
+                        tcs.setException(ex);
+                        return;
                     }
                     FileList finalResult = result;
                     new Handler(Looper.getMainLooper()).postDelayed(() -> tcs.setResult(finalResult), 1000);
@@ -410,7 +414,10 @@ public class DriveServiceHelper {
     }
 
     public void downloadTimestamp(){
-        OnSuccessListener queryFileSuccessListener = (OnSuccessListener<FileList>) driveFileList -> new Thread(() -> downloadTimestampTask(driveFileList)).start();
+        OnSuccessListener queryFileSuccessListener =
+                (OnSuccessListener<FileList>) driveFileList ->
+                        new Thread(() ->
+                                downloadTimestampTask(driveFileList)).start();
 
         queryFiles()
                 .addOnSuccessListener(queryFileSuccessListener)
